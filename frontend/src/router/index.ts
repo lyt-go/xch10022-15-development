@@ -1,12 +1,14 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import Overview from '@/views/Overview.vue'
+import PhasingView from '@/views/PhasingView.vue'
 import WorkbenchView from '@/views/WorkbenchView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', name: 'overview', component: Overview },
+    { path: '/phasing', name: 'phasing', component: PhasingView },
     { path: '/:moduleKey', name: 'module', component: WorkbenchView, props: true },
   ],
 })

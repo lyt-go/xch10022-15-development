@@ -29,3 +29,19 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+
+
+class PhasingItem(BaseModel):
+    陶片编号: str
+    申请分期: str = ""
+    依据: str = ""
+
+
+class PhasingApplyPayload(BaseModel):
+    鉴定人: str
+    陶片: list[PhasingItem] = Field(default_factory=list)
+    申请说明: str | None = None
+
+
+class AssemblageConfirmPayload(BaseModel):
+    核定人: str = ""

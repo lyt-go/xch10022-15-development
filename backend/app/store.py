@@ -45,6 +45,28 @@ class Store:
             finally:
                 self.active.reset(token)
 
+    @contextmanager
+    def edit_many(self, modules):
+        """跨模块写事务：一次 BEGIN 内持有多个模块的快照，提交时统一写回。
+
+        分期复核需要同时改陶片本体、组合、申请和遗物入库，
+        必须共用同一连接与快照，避免校验通过后被其他写入插队。
+        """
+        names = list(dict.fromkeys(modules))
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            snapshots = {name: self.read(db, name) for name in names}
+            token = self.active.set((db, names, snapshots))
+            try:
+                yield
+                for name in names:
+                    db.execute(
+                        "UPDATE modules SET records=? WHERE name=?",
+                        (json.dumps(snapshots[name], ensure_ascii=False), name),
+                    )
+            finally:
+                self.active.reset(token)
+
     @staticmethod
     def read(db, module):
         row = db.execute(
@@ -59,6 +81,10 @@ class Store:
         active = self.active.get()
         if active:
             db, current, records = active
+            if isinstance(current, (list, tuple)):
+                if module in records:
+                    return records[module]
+                return self.read(db, module)
             return records if module == current else self.read(db, module)
         with closing(self.connect()) as db:
             return self.read(db, module)

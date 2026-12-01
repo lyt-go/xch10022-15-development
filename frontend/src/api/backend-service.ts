@@ -68,3 +68,29 @@ export async function loadOverview(): Promise<OverviewResult> {
   if (!response.ok) throw new Error('运营概览读取失败')
   return await response.json()
 }
+
+export type PhasingItemInput = {
+  陶片编号: string
+  申请分期?: string
+  依据?: string
+}
+
+export async function applyPhasing(
+  appraiser: string,
+  items: PhasingItemInput[],
+  note = '',
+): Promise<ActionResult> {
+  const response = await request('/api/phasing_application/apply', {
+    method: 'POST',
+    body: JSON.stringify({ 鉴定人: appraiser, 陶片: items, 申请说明: note }),
+  })
+  return await response.json()
+}
+
+export async function phasingAction(path: string, body: Record<string, unknown> = {}): Promise<ActionResult> {
+  const response = await request(`/api/phasing_application/${path}`, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  })
+  return await response.json()
+}

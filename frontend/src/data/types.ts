@@ -19,6 +19,7 @@ export type ModuleMeta = {
   actionTargets: Record<string, string>
   hold?: { action: string; source: string; match_field: string; source_status: string; message: string } | null
   metrics: string[]
+  hideCreate?: boolean
 }
 
 export type PageResult = {
@@ -31,6 +32,7 @@ export type PageResult = {
 export type ActionResult = {
   ok: boolean
   message: string
+  entry?: EntryRow | Record<string, unknown> | null
 }
 
 export type OverviewResult = {

@@ -14,6 +14,9 @@ from app.services.dating_test import DatingTestService
 from app.services.restoration_record import RestorationRecordService
 from app.services.conservation_env import ConservationEnvService
 from app.services.ceramic_typology import CeramicTypologyService
+from app.services.ceramic_sherd import CeramicSherdService
+from app.services.ceramic_assemblage import CeramicAssemblageService
+from app.services.phasing_application import PhasingApplicationService
 from app.services.daily_journal import DailyJournalService
 from app.services.survey_mapping import SurveyMappingService
 from app.services.field_report import FieldReportService
@@ -34,6 +37,9 @@ SERVICES: dict[str, BaseModuleService] = {
     "restoration_record": RestorationRecordService(),
     "conservation_env": ConservationEnvService(),
     "ceramic_typology": CeramicTypologyService(),
+    "ceramic_sherd": CeramicSherdService(),
+    "ceramic_assemblage": CeramicAssemblageService(),
+    "phasing_application": PhasingApplicationService(),
     "daily_journal": DailyJournalService(),
     "survey_mapping": SurveyMappingService(),
     "field_report": FieldReportService(),

@@ -251,3 +251,67 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* ===== 陶器分期复核工作台 ===== */
+.section-title {
+  margin: 22px 0 10px;
+  font-size: 16px;
+  color: #1f2937;
+}
+.tag-warn {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #fef3c7;
+  color: #92400e;
+  font-style: normal;
+}
+.tag-ok {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #dcfce7;
+  color: #166534;
+  font-style: normal;
+}
+.tag-danger {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-style: normal;
+}
+.reuse-hint {
+  margin-left: 6px;
+  color: #6b7280;
+  font-size: 12px;
+}
+.apply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+.apply-form .create-field span {
+  display: inline-block;
+  min-width: 4em;
+  color: #374151;
+}
+.apply-form .create-field input {
+  flex: 1;
+  max-width: 360px;
+}
+.result-panel {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+}
+.result-panel h4 {
+  margin: 0 0 8px;
+}
